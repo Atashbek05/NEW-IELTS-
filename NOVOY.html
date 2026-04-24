@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AI IELTS Checker</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+<style>
+body {
+    font-family: Arial;
+    background: #0f172a;
+    color: white;
+    text-align: center;
+    padding: 30px;
+}
+
+.container {
+    max-width: 600px;
+    margin: auto;
+    background: #1e293b;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+textarea {
+    width: 100%;
+    height: 120px;
+    margin-top: 10px;
+    padding: 10px;
+    border-radius: 8px;
+}
+
+button {
+    margin-top: 10px;
+    padding: 10px 20px;
+    background: #38bdf8;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #0ea5e9;
+}
+
+#result {
+    margin-top: 20px;
+    white-space: pre-wrap;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h2>🤖 AI IELTS Checker</h2>
+
+<textarea id="text" placeholder="Write your essay..."></textarea>
+
+<br>
+<button onclick="checkIELTS()">Check IELTS</button>
+
+<div id="result"></div>
+</div>
+
+<script>
+const BACKEND = "https://ielts-backend-1.onrender.com";
+
+async function checkIELTS() {
+    const text = document.getElementById("text").value;
+
+    document.getElementById("result").innerText = "Loading...";
+
+    try {
+        const res = await fetch(BACKEND + "/ielts", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ text: text })
+        });
+
+        const data = await res.json();
+
+        document.getElementById("result").innerText =
+            "Score: " + data.score + "\n\nFeedback:\n" + data.feedback;
+
+    } catch (err) {
+        document.getElementById("result").innerText =
+            "❌ Error: " + err;
+    }
+}
+</script>
+
+</body>
+</html>
